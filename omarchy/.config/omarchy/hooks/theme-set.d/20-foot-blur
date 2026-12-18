@@ -1,0 +1,8 @@
+# A theme switch resets running foot terminals to the theme's alpha (default:
+# solid), which stops Hyprland blurring them. Give themes without their own
+# alpha 0.99, then push it to the running terminals.
+f="$HOME/.local/state/omarchy/current/theme/foot.ini"
+[[ -f $f ]] || exit 0
+grep -qE '^[[:space:]]*alpha[[:space:]]*=' "$f" && exit 0
+printf '\n[colors-dark]\nalpha=0.99\n' >>"$f"
+omarchy-theme-set-foot

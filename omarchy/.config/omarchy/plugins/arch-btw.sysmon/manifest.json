@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 1,
+  "id": "arch-btw.sysmon",
+  "name": "System monitor",
+  "version": "1.0.0",
+  "author": "arch-btw",
+  "description": "Live CPU usage, memory use and CPU temperature in the bar.",
+  "kinds": [
+    "bar-widget"
+  ],
+  "entryPoints": {
+    "barWidget": "SysMon.qml"
+  },
+  "barWidget": {
+    "displayName": "System monitor",
+    "description": "CPU usage, memory use and CPU temperature. Click opens btop.",
+    "category": "System",
+    "allowMultiple": false,
+    "defaultSection": "right"
+  }
+}
