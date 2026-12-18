@@ -1,0 +1,14 @@
+[Unit]
+Description=Playwright MCP: one shared browser and one logged-in profile for every agent session
+PartOf=graphical-session.target
+After=graphical-session.target
+
+[Service]
+# Localhost only. The browser opens on the first tool call, not when the service starts.
+ExecStart=%h/.local/share/mise/shims/npx -y @playwright/mcp@0.0.87 --port 8931 --browser chrome --shared-browser-context --user-data-dir %h/.local/share/playwright-mcp/profile
+WorkingDirectory=%h/.local/share/playwright-mcp
+Restart=on-failure
+RestartSec=5
+
+[Install]
+WantedBy=graphical-session.target

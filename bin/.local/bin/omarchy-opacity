@@ -1,0 +1,26 @@
+#!/usr/bin/env bash
+# Live opacity for every window: omarchy-opacity up|down|reset
+set -euo pipefail
+
+DIR="${XDG_STATE_HOME:-$HOME/.local/state}/omarchy/toggles/hypr"
+LUA="$DIR/zz-opacity.lua" # sorts after Omarchy's window-glassy.lua so it wins
+VAL="$DIR/.all-windows-opacity"
+STEP=5 MIN=30 MAX=100 # percent
+
+cur=$(cat "$VAL" 2>/dev/null || echo 75) # 75 = Omarchy glassy default
+case "${1:-}" in
+  up)    new=$((cur + STEP)) ;;
+  down)  new=$((cur - STEP)) ;;
+  reset) rm -f "$LUA" "$VAL"; hyprctl reload >/dev/null; notify-send -t 800 "Opacity reset" 2>/dev/null || true; exit 0 ;;
+  *) echo "Usage: omarchy-opacity up|down|reset" >&2; exit 1 ;;
+esac
+((new > MAX)) && new=$MAX
+((new < MIN)) && new=$MIN
+
+mkdir -p "$DIR"
+echo "$new" >"$VAL"
+a=$(printf '%d.%02d' $((new / 100)) $((new % 100)))
+# "override" stops Hyprland multiplying this with Omarchy's other opacity rules.
+printf -- '-- Written by omarchy-opacity.\no.window(".*", { opacity = "%s override %s override" })\n' "$a" "$a" >"$LUA"
+hyprctl reload >/dev/null
+notify-send -t 800 "Opacity ${new}%" 2>/dev/null || true
