@@ -38,17 +38,8 @@ while read -r url; do omarchy theme install "$url"; done < themes.txt
 | `cli` | cava |
 | `shell` | `.bashrc` |
 | `bin` | `omarchy-opacity`, which changes window opacity |
-| `services` | Playwright MCP user service |
 
 `monitors.lua` and the NVIDIA block in `hyprland.lua` match my laptop. Check them before you use them.
-
-`services` is not installed by default.
-It starts a browser automation server on `127.0.0.1:8931` with no password:
-
-```sh
-./install.sh services
-systemctl --user enable --now playwright-mcp.service
-```
 
 ## Update the repository
 

@@ -1,14 +1,13 @@
 #!/usr/bin/env bash
 # Copy these dotfiles into $HOME. A file that would change is backed up first.
 #
-#   ./install.sh                 every package except services
+#   ./install.sh                 every package
 #   ./install.sh hypr themes     only the named packages
 #   ./install.sh -n              list what would change
 set -euo pipefail
 
 repo=$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)
 backup=$HOME/.dotfiles-backup/$(date +%Y%m%d-%H%M%S)
-# services is opt-in: it starts a browser automation server.
 packages=(hypr omarchy themes terminal cli shell bin)
 dry_run=0
 
